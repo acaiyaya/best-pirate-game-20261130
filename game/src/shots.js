@@ -35,7 +35,7 @@ export function stageShot(name, game) {
   if (name === 'title') {
     game.state = 'title';
     place(player, 1675, 2660, -0.71, 104);
-    place(kestrel, 1908, 2445, -1.18, 72);
+    place(kestrel, 1794, 2500, -1.18, 72);
     place(fleet.find(({ id }) => id === 'eel'), 2040, 2680, -2.86, 62);
   }
   if (name === 'broadside') {
@@ -64,7 +64,7 @@ export function stageShot(name, game) {
     game.dock = home;
     place(player, home.harbour.x + 12, home.harbour.y + 23, -0.85, 0);
     player.sails = 0;
-    place(kestrel, player.x + 294, player.y + 154, 2.45, 92);
+    place(kestrel, player.x + 190, player.y + 95, 2.45, 92);
     place(fleet.find(({ id }) => id === 'escort'), player.x + 204, player.y - 217, -0.7, 82);
     stores.gold = 2180;
     stores.crew = 22;
