@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2026">
+  <title>The Widow’s Wake · Gullgrave Reach, 1741</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="wake.css">
+</head>
+<body>
+  <main id="game" data-state="title">
+    <canvas id="sea" aria-label="Sailing view of the Gullgrave Reach"></canvas>
+
+    <header class="masthead">
+      <div class="wordmark"><span class="sigil" aria-hidden="true">✦</span><div><strong>GULLGRAVE REACH</strong><small>ADMIRALTY CHART · 1741</small></div></div>
+      <div class="instruments" aria-label="Navigation instruments">
+        <div><small>DAY</small><strong id="day">01</strong></div>
+        <div><small>HEADING</small><strong id="heading">058°</strong></div>
+        <div class="wind-readout"><div class="wind-rose" aria-hidden="true"><span>N</span><i id="wind-needle"></i></div><div><small>WIND FROM</small><strong id="wind">W · 15 kn</strong></div></div>
+      </div>
+      <div class="utilities"><button id="mute" data-action="mute" type="button" title="Toggle sound (M)" aria-label="Toggle sound" aria-pressed="false"><span aria-hidden="true">♪</span><kbd>M</kbd></button><button data-action="pause" type="button" title="Pause (P)" aria-label="Pause"><span aria-hidden="true">Ⅱ</span><kbd>P</kbd></button></div>
+    </header>
+
+    <aside id="ledger" class="ledger panel" aria-label="Crew and cargo ledger">
+      <div class="ledger-title"><span>SHIP’S LEDGER</span><span class="ledger-star" aria-hidden="true">✧</span></div>
+      <div class="ledger-money"><span>Strongbox</span><strong id="gold">720 <small>G</small></strong></div>
+      <div class="ledger-split"><span><small>CREW</small><strong id="crew">18</strong></span><span><small>MORALE</small><strong id="morale">100%</strong></span></div>
+      <div class="ledger-track"><span>Hull</span><meter id="hull-meter" min="0" max="120" value="120" aria-label="Hull"></meter><b id="hull">120</b></div>
+      <div class="ledger-track"><span>Hold</span><meter id="hold-meter" min="0" max="104" value="60" aria-label="Cargo hold"></meter><b id="hold">60/104</b></div>
+      <div class="ledger-stock"><span>Powder <b id="powder">24</b></span><span>Rations <b id="rations">24</b></span></div>
+      <div class="attention"><span>Navy attention</span><b id="wanted" aria-label="Navy attention 0 of 5">◇◇◇◇◇</b></div>
+    </aside>
+
+    <section class="title-card" id="title-screen" aria-labelledby="title-heading">
+      <p class="overline">CAPTAIN MAREN VOSS</p>
+      <h1 id="title-heading"><span>The Widow’s</span><em>Wake</em></h1>
+      <p class="edition"><span></span>GULLGRAVE REACH · 1741</p>
+      <p class="title-objective">Amass 10,000 gold or send HMS Ironclad to the deep.</p>
+      <button type="button" data-action="start" class="primary start">Set sail <kbd>Enter</kbd></button>
+    </section>
+
+    <section id="dispatch" class="dispatch" aria-label="Captain's log" hidden>
+      <p id="dispatch-kicker" class="overline">CAPTAIN’S LOG</p><h2 id="dispatch-title">Port Gullgrave</h2><p id="dispatch-note"></p>
+    </section>
+
+    <section id="port-screen" class="port-screen panel" aria-labelledby="port-name" hidden>
+      <p class="overline" id="port-region">SAFE HARBOUR</p><h2 id="port-name">Port Gullgrave</h2><p id="port-note"></p>
+      <nav class="port-tabs" aria-label="Port services">
+        <button type="button" data-action="tab-market" class="selected">Market</button>
+        <button type="button" data-action="tab-crew">Crew</button>
+        <button type="button" data-action="tab-yard">Shipwright</button>
+      </nav>
+      <div id="port-content"></div>
+      <div class="port-footer"><button type="button" class="primary" data-action="undock">Cast off <kbd>F</kbd></button><span id="port-stock"></span></div>
+    </section>
+
+    <div id="signals" class="signals">
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="encounter" class="encounter panel" hidden><span id="encounter-label"></span><progress id="encounter-progress" max="1" value="0"></progress></div>
+      <button id="interact" type="button" class="primary" data-action="interact" hidden><span id="interact-text"></span><kbd>F</kbd></button>
+    </div>
+
+    <section class="battery panel" aria-label="Broadside battery">
+      <div class="battery-title"><span>BROADSIDE</span><small id="battery-status">GUNS READY</small></div>
+      <div class="battery-controls"><button type="button" data-action="port" title="Fire port broadside"><kbd>Q</kbd><span>Port</span></button><button type="button" data-action="starboard" title="Fire starboard broadside"><span>Starboard</span><kbd>E</kbd></button></div>
+    </section>
+
+    <section id="chart-panel" class="chart panel" aria-label="Chart of the Gullgrave Reach">
+      <div class="chart-title"><span>REACH CHART</span><button type="button" data-action="chart" title="Expand chart (C or Tab)" aria-label="Expand or collapse chart"><span id="chart-icon">⤢</span><kbd>C</kbd></button></div>
+      <canvas id="chart" aria-label="Navigational chart with patrol routes. Click an island or wreck to plot a waypoint."></canvas>
+      <div class="chart-key"><span><i></i> Patrol</span><span><i></i> Wreck</span><span>◆ You</span></div>
+    </section>
+
+    <nav id="helm" class="helm panel" aria-label="Helm controls">
+      <button type="button" data-hold="left" title="Helm to port (A or Left)" aria-label="Helm to port">‹</button>
+      <button type="button" data-action="lower" title="Lower sail (S or Down)" aria-label="Lower sail">−</button>
+      <div><strong id="trim">FULL SAIL</strong><small id="speed">0 kn · Running</small></div>
+      <button type="button" data-action="raise" title="Raise sail (W or Up)" aria-label="Raise sail">+</button>
+      <button type="button" data-hold="right" title="Helm to starboard (D or Right)" aria-label="Helm to starboard">›</button>
+      <button type="button" data-action="reef" title="Reef or shake out sails (R)" aria-label="Reef or shake out sails"><kbd>R</kbd></button>
+    </nav>
+
+    <div id="veil" class="veil" hidden>
+      <section class="result panel" aria-labelledby="result-title">
+        <p id="result-kicker" class="overline"></p><h2 id="result-title"></h2><p id="result-note"></p>
+        <div id="result-extra"></div><button type="button" data-action="confirm" class="primary" id="result-button"></button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
